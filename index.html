@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ToolNest - Free Online Tools</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f5f7fb;
+  color:#172033;
+}
+header{
+  background:#2563eb;
+  color:white;
+  padding:25px 15px;
+  text-align:center;
+}
+header h1{margin:0;font-size:32px}
+header p{margin:8px 0 0}
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:20px;
+}
+.tools{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  gap:15px;
+}
+.card{
+  background:white;
+  padding:20px;
+  border-radius:15px;
+  box-shadow:0 3px 12px #00000012;
+  cursor:pointer;
+  text-align:center;
+}
+.card:hover{transform:translateY(-2px)}
+.tool{
+  display:none;
+  background:white;
+  padding:20px;
+  margin-top:20px;
+  border-radius:15px;
+  box-shadow:0 3px 12px #00000012;
+}
+.tool.active{display:block}
+textarea,input,select{
+  width:100%;
+  padding:12px;
+  margin:8px 0;
+  border:1px solid #ddd;
+  border-radius:8px;
+  font-size:16px;
+}
+button{
+  border:0;
+  background:#2563eb;
+  color:white;
+  padding:12px 18px;
+  border-radius:8px;
+  font-size:16px;
+  margin:5px;
+}
+.result{
+  background:#f1f5f9;
+  padding:15px;
+  margin-top:10px;
+  border-radius:8px;
+}
+footer{
+  text-align:center;
+  padding:30px;
+  color:#666;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🛠️ ToolNest</h1>
+<p>Free Online Tools — Simple, Fast & Free</p>
+</header>
+
+<div class="container">
+
+<h2>Free Tools</h2>
+
+<div class="tools">
+
+<div class="card" onclick="showTool('word')">📝<br><b>Word Counter</b></div>
+
+<div class="card" onclick="showTool('case')">🔤<br><b>Case Converter</b></div>
+
+<div class="card" onclick="showTool('password')">🔐<br><b>Password Generator</b></div>
+
+<div class="card" onclick="showTool('qr')">📱<br><b>QR Generator</b></div>
+
+<div class="card" onclick="showTool('age')">🎂<br><b>Age Calculator</b></div>
+
+</div>
+
+<!-- Word Counter -->
+<div id="word" class="tool">
+<h2>📝 Word Counter</h2>
+<textarea id="text" rows="8" placeholder="Write or paste your text here..." oninput="countWords()"></textarea>
+<div class="result">
+Words: <b id="words">0</b><br>
+Characters: <b id="chars">0</b><br>
+Characters without spaces: <b id="charsNoSpace">0</b>
+</div>
+</div>
+
+<!-- Case Converter -->
+<div id="case" class="tool">
+<h2>🔤 Case Converter</h2>
+<textarea id="caseText" rows="7" placeholder="Enter your text"></textarea>
+<button onclick="upper()">UPPERCASE</button>
+<button onclick="lower()">lowercase</button>
+<button onclick="titleCase()">Title Case</button>
+<div class="result" id="caseResult"></div>
+</div>
+
+<!-- Password -->
+<div id="password" class="tool">
+<h2>🔐 Password Generator</h2>
+<input id="passLength" type="number" value="16" min="4" max="100">
+<button onclick="generatePassword()">Generate Password</button>
+<div class="result" id="passwordResult"></div>
+</div>
+
+<!-- QR -->
+<div id="qr" class="tool">
+<h2>📱 QR Code Generator</h2>
+<input id="qrText" placeholder="Enter text or URL">
+<button onclick="makeQR()">Generate QR Code</button>
+<div id="qrResult" class="result"></div>
+</div>
+
+<!-- Age -->
+<div id="age" class="tool">
+<h2>🎂 Age Calculator</h2>
+<input id="birth" type="date">
+<button onclick="calculateAge()">Calculate Age</button>
+<div id="ageResult" class="result"></div>
+</div>
+
+</div>
+
+<footer>
+© 2026 ToolNest — Free Online Tools
+</footer>
+
+<script>
+
+function showTool(id){
+  document.querySelectorAll('.tool').forEach(x=>x.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:400,behavior:'smooth'});
+}
+
+function countWords(){
+  let text=document.getElementById("text").value;
+  let words=text.trim()?text.trim().split(/\s+/).length:0;
+  document.getElementById("words").innerText=words;
+  document.getElementById("chars").innerText=text.length;
+  document.getElementById("charsNoSpace").innerText=text.replace(/\s/g,"").length;
+}
+
+function upper(){
+  document.getElementById("caseResult").innerText=
+  document.getElementById("caseText").value.toUpperCase();
+}
+
+function lower(){
+  document.getElementById("caseResult").innerText=
+  document.getElementById("caseText").value.toLowerCase();
+}
+
+function titleCase(){
+  let text=document.getElementById("caseText").value;
+  document.getElementById("caseResult").innerText=
+  text.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+}
+
+function generatePassword(){
+  let length=parseInt(document.getElementById("passLength").value);
+  let chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*";
+  let password="";
+  for(let i=0;i<length;i++){
+    password+=chars[Math.floor(Math.random()*chars.length)];
+  }
+  document.getElementById("passwordResult").innerText=password;
+}
+
+function makeQR(){
+  let text=document.getElementById("qrText").value;
+  if(!text){
+    alert("Please enter text or URL");
+    return;
+  }
+
+  let url="https://api.qrserver.com/v1/create-qr-code/?size=250x250&data="+
+  encodeURIComponent(text);
+
+  document.getElementById("qrResult").innerHTML=
+  '<img src="'+url+'" alt="QR Code" style="max-width:250px">';
+}
+
+function calculateAge(){
+  let birth=new Date(document.getElementById("birth").value);
+
+  if(!document.getElementById("birth").value){
+    alert("Please select your birth date");
+    return;
+  }
+
+  let today=new Date();
+
+  let age=today.getFullYear()-birth.getFullYear();
+
+  let month=today.getMonth()-birth.getMonth();
+
+  if(month<0 || (month===0 && today.getDate()<birth.getDate())){
+    age--;
+  }
+
+  document.getElementById("ageResult").innerText=
+  "Your age is "+age+" years.";
+}
+
+</script>
+
+</body>
+  </html>
